@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026–2027 Google Merchant Center 500x500px Image &amp; Misrepresentation Checklist · CartVerdict</title>
+  <meta name="description" content="Open-source MIT pre-flight checklist for Google Merchant Center's Jan 31, 2027 universal 500x500px product image rule and 18 storefront misrepresentation checks, with Shopify JSON-LD Liquid templates and a zero-dependency Node image auditor." />
+  <link rel="canonical" href="https://shipbastion.github.io/cartverdict-gmc-500px-checklist/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026–2027 Google Merchant Center 500x500px Image &amp; Misrepresentation Checklist" />
+  <meta property="og:description" content="Free MIT Shopify JSON-LD template, zero-dependency Node 500x500px product image auditor, and interactive 18-point GMC pre-flight checklist by CartVerdict / ShipBastion." />
+  <meta property="og:url" content="https://shipbastion.github.io/cartverdict-gmc-500px-checklist/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23047857'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "2026–2027 Google Merchant Center 500x500px Image & Misrepresentation Pre-Flight Checklist",
+        "description": "MIT-licensed Shopify Product JSON-LD snippet, zero-dependency Node 500x500px image dimension auditor, and 18-point Google Merchant Center misrepresentation pre-flight checklist.",
+        "url": "https://shipbastion.github.io/cartverdict-gmc-500px-checklist/",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "author": {
+          "@type": "Organization",
+          "name": "CartVerdict by ShipBastion",
+          "url": "https://cartverdict.shipbastion.com",
+          "parentOrganization": {
+            "@type": "Organization",
+            "name": "ShipBastion",
+            "url": "https://shipbastion.com"
+          }
+        },
+        "mainEntityOfPage": "https://shipbastion.github.io/cartverdict-gmc-500px-checklist/"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "cartverdict-gmc-500px-checklist",
+        "codeRepository": "https://github.com/shipbastion/cartverdict-gmc-500px-checklist",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": ["JavaScript", "Liquid", "HTML"],
+        "runtimePlatform": "Node.js 18+",
+        "author": {
+          "@type": "Organization",
+          "name": "ShipBastion",
+          "url": "https://shipbastion.com"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-code: #0f172a;
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #047857;
+      --accent-dark: #065f46;
+      --accent-soft: #ecfdf5;
+      --indigo: #4f46e5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { color: var(--ink-secondary); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none !important;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(4, 120, 87, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-sm { padding: 7px 13px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 54px;
+      background:
+        radial-gradient(900px 420px at 50% -80px, rgba(4, 120, 87, 0.09), transparent 70%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(31px, 4.4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      max-width: 880px;
+    }
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 17.5px;
+      color: var(--ink-secondary);
+      max-width: 780px;
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .disclaimer-bar {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      max-width: 820px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-num {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-num.warn { color: var(--amber); }
+    .kpi-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .kpi-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.45; }
+
+    /* Sections */
+    section { padding: 60px 0; }
+    section.alt {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--ink-secondary);
+      max-width: 760px;
+      font-size: 16px;
+    }
+
+    /* Tables & Panels */
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h3 { margin: 0 0 14px; font-size: 17px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .pill-old { background: var(--rose-soft); color: var(--rose); }
+    .pill-new { background: var(--accent-soft); color: var(--accent); }
+
+    /* Interactive Checklist */
+    .progress-bar-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    .progress-track {
+      flex: 1 1 260px;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #047857);
+      transition: width 0.2s ease;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .check-group {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .check-group h3 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+    .check-item strong { color: var(--ink); }
+    .check-item.checked span { text-decoration: line-through; opacity: 0.65; }
+
+    /* Two-column Playbooks */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .steps-ol { margin: 0; padding-left: 20px; font-size: 14px; color: var(--ink-secondary); }
+    .steps-ol li { margin-bottom: 10px; }
+    .steps-ol strong { color: var(--ink); }
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: #f1f5f9;
+      color: var(--ink);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Code Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .code-shell {
+      background: var(--bg-code);
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .copy-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.6px;
+      line-height: 1.65;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .code-pane { display: none; }
+    .code-pane.active { display: block; }
+
+    /* Resource Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .res-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      color: var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .res-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .res-card h3 { margin: 0 0 8px; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .res-card p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5; }
+    .res-cta { font-size: 13px; font-weight: 600; color: var(--accent); }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--ink-secondary); font-weight: 500; }
+
+    @media (max-width: 960px) {
+      .kpi-grid, .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .checklist-grid, .split-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid, .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="https://cartverdict.shipbastion.com">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#047857" />
+          <path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>CartVerdict</span>
+        <span class="brand-tag">MIT Open Source</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#policy-2027">2027 500px Rule</a>
+        <a href="#checklist">18-Point Checklist</a>
+        <a href="#playbooks">Shopify &amp; WooCommerce</a>
+        <a href="#templates">Code Templates</a>
+        <a href="https://github.com/shipbastion/cartverdict-gmc-500px-checklist">GitHub Repo</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://cartverdict.shipbastion.com/tools/image-500-check">Run Free 500px Check →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Universal Enforcement Deadline · January 31, 2027</div>
+        <h1>Google Merchant Center 500×500px Image &amp; Misrepresentation Pre-Flight Checklist</h1>
+        <p class="hero-sub">
+          Open-source MIT toolkit for Shopify, WooCommerce, and custom e-commerce stores: verify every main &amp; variant product image meets Google's universal <code>500 × 500 px</code> minimum and fix the 18 storefront misrepresentation signals before requesting a Merchant Center review.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://cartverdict.shipbastion.com/tools/image-500-check">Check Store Images Free (500×500px)</a>
+          <a class="btn btn-secondary" href="https://cartverdict.shipbastion.com">Run Free 18-Point Store Audit</a>
+          <a class="btn btn-secondary" href="https://github.com/shipbastion/cartverdict-gmc-500px-checklist">Clone MIT Repo on GitHub</a>
+        </div>
+        <div class="disclaimer-bar" role="note">
+          <strong>Independent open-source software by <a href="https://cartverdict.shipbastion.com">CartVerdict</a> / <a href="https://shipbastion.com">ShipBastion</a>.</strong>
+          Not affiliated with or endorsed by Google, Shopify, or WooCommerce. No tool or checklist can guarantee Merchant Center approval or reinstatement.
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-num">500×500</div>
+            <div class="kpi-title">Universal Pixel Floor</div>
+            <div class="kpi-desc">Both width &amp; height must be &ge; 500 px for all product categories starting Jan 31, 2027.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num warn">18</div>
+            <div class="kpi-title">Misrepresentation Signals</div>
+            <div class="kpi-desc">Policy contradictions, placeholder text, JSON-LD price parity, fake urgency &amp; trust gaps.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">0 deps</div>
+            <div class="kpi-title">Local Node 18+ CLI</div>
+            <div class="kpi-desc">Audits CSV feeds &amp; URL lists straight from PNG/JPEG/WebP/GIF/AVIF binary headers.</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">MIT</div>
+            <div class="kpi-title">Drop-In Shopify Liquid</div>
+            <div class="kpi-desc">Copy-paste <code>Product</code> + <code>Offer</code> + <code>MerchantReturnPolicy</code> JSON-LD snippet.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="policy-2027">
+      <div class="container">
+        <div class="section-kicker">Policy Breakdown · Effective 2027-01-31</div>
+        <h2>What changes under Google's 2027 500×500px image requirement</h2>
+        <p class="section-lead">
+          Legacy <code>100×100 px</code> (non-apparel) and <code>250×250 px</code> (apparel) floors are retiring. Any SKU with an undersized <code>image_link</code> or CDN-resized variant thumbnail risks item disapproval. Read the full breakdown in <a href="https://cartverdict.shipbastion.com/guides/google-merchant-center-500x500-image-rule-2027">CartVerdict's 2027 500×500px Image Rule Guide</a>.
+        </p>
+
+        <div class="panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Attribute / Rule</th>
+                <th>Legacy Floor</th>
+                <th>Jan 31, 2027 Standard</th>
+                <th>Recommended Target</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Non-apparel main image</strong></td>
+                <td><span class="pill pill-old">100 × 100 px</span></td>
+                <td><span class="pill pill-new">&ge; 500 × 500 px</span></td>
+                <td>1000 × 1000 – 1500 × 1500 px</td>
+              </tr>
+              <tr>
+                <td><strong>Apparel main image</strong></td>
+                <td><span class="pill pill-old">250 × 250 px</span></td>
+                <td><span class="pill pill-new">&ge; 500 × 500 px</span></td>
+                <td>1000 × 1000 – 1500 × 1500 px</td>
+              </tr>
+              <tr>
+                <td><strong>Rectangular crops</strong></td>
+                <td>Often missed on short edge</td>
+                <td><span class="pill pill-new">Both axes &ge; 500 px</span></td>
+                <td>1:1 square or 4:5 portrait</td>
+              </tr>
+              <tr>
+                <td><strong>File format &amp; overlays</strong></td>
+                <td>JPEG/PNG/WebP/GIF, no SVG</td>
+                <td><span class="pill pill-new">No watermarks / badges</span></td>
+                <td>Clean JPEG/WebP &lt; 2 MB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist" class="alt">
+      <div class="container">
+        <div class="section-kicker">Interactive Pre-Flight Audit</div>
+        <h2>The 18-Point GMC Misrepresentation &amp; Image Checklist</h2>
+        <p class="section-lead">
+          Tick off each item as you audit your storefront — progress saves locally in your browser. Want automated page-by-page quotes and exact fixes? <a href="https://cartverdict.shipbastion.com">Run CartVerdict's free read-only store audit</a>.
+        </p>
+
+        <div class="progress-bar-wrap">
+          <div><strong id="progress-label">0 / 18 checks completed</strong></div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+          <button class="btn btn-secondary btn-sm" type="button" id="reset-btn">Reset checklist</button>
+        </div>
+
+        <div class="checklist-grid">
+          <div class="check-group">
+            <h3>A. Images, Crawlers &amp; Technical Health</h3>
+            <label class="check-item"><input type="checkbox" data-id="c1" /><span><strong>1. Product images &ge; 500×500 px:</strong> All hero &amp; variant <code>image_link</code> files pass the 2027-01-31 pixel floor with zero watermarks.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c2" /><span><strong>2. Google crawler access:</strong> <code>robots.txt</code> &amp; WAF allow <code>Googlebot</code>, <code>Storebot-Google</code>, <code>AdsBot-Google</code>, and <code>Googlebot-Image</code>.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c3" /><span><strong>3. HTTPS &amp; working policy links:</strong> Full HTTPS across storefront/checkout and every footer policy URL returns <code>HTTP 200</code>.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c4" /><span><strong>4. Mobile viewport &amp; overlays:</strong> Responsive viewport with zero full-screen popups blocking price or product info on first load.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c5" /><span><strong>5. Structured data parity:</strong> <code>Product</code> JSON-LD price, currency &amp; <code>InStock</code>/<code>OutOfStock</code> state match visible page + GMC feed.</span></label>
+          </div>
+
+          <div class="check-group">
+            <h3>B. Product Pages, Pricing &amp; Policies</h3>
+            <label class="check-item"><input type="checkbox" data-id="c6" /><span><strong>6. Product page essentials:</strong> Clear visible price, currency, description, and active Add-to-Cart or availability indicator.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c7" /><span><strong>7. Honest discount ratio:</strong> Avoid permanent struck-through "sale" prices across 80–100% of your catalog.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c8" /><span><strong>8. No off-site marketplace redirects:</strong> Product pages keep shoppers on your own domain checkout.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c9" /><span><strong>9. Return window consistency:</strong> Announcement bar, product pages, footer &amp; refund policy state identical return terms.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c10" /><span><strong>10. Shipping policy completeness:</strong> Clear handling time, transit times, shipping fees, destinations &amp; banner parity.</span></label>
+          </div>
+
+          <div class="check-group">
+            <h3>C. Business Identity &amp; Trust Signals</h3>
+            <label class="check-item"><input type="checkbox" data-id="c11" /><span><strong>11. Footer trust links:</strong> Working Privacy, Terms, Refund, Shipping, accepted payment badges, and non-dead social URLs.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c12" /><span><strong>12. Physical business address:</strong> Real verifiable address matching GMC Business Info (no placeholder/fake street addresses).</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c13" /><span><strong>13. Contact completeness:</strong> Dedicated Contact page with branded domain email, phone/form, and clear support hours.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c14" /><span><strong>14. Brand &amp; legal-name consistency:</strong> Same business identity across header, footer, Terms, Privacy, Contact &amp; GMC.</span></label>
+          </div>
+
+          <div class="check-group">
+            <h3>D. Content Hygiene &amp; Anti-Deception</h3>
+            <label class="check-item"><input type="checkbox" data-id="c15" /><span><strong>15. Substantive About page:</strong> Clearly states who runs the store and how products are made or fulfilled.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c16" /><span><strong>16. Zero template placeholders:</strong> No <code>Lorem ipsum</code>, theme demo titles, or unfinished boilerplate text on live pages.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c17" /><span><strong>17. No unsubstantiated claims:</strong> Remove prohibited medical/miracle/guaranteed-result claims.</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c18" /><span><strong>18. Zero synthetic urgency:</strong> Remove fake viewer counters, resetting timers &amp; fabricated purchase popups.</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playbooks">
+      <div class="container">
+        <div class="section-kicker">Step-by-Step Storefront Fixes</div>
+        <h2>Shopify &amp; WooCommerce 500×500px Playbooks</h2>
+        <p class="section-lead">
+          Need deeper suspension triage and evidence-pack workflows? Read our dedicated <a href="https://cartverdict.shipbastion.com/guides/fix-google-merchant-center-misrepresentation-shopify">Shopify GMC Misrepresentation Fix Guide</a> and full <a href="https://cartverdict.shipbastion.com/guides">CartVerdict Guides Hub</a>.
+        </p>
+
+        <div class="split-grid">
+          <div class="panel">
+            <h3>Shopify Storefront Remediation</h3>
+            <ol class="steps-ol">
+              <li>Search Liquid theme templates for small CDN dimensions (<code>width: 300</code>, <code>_400x400</code>) and raise product hero, <code>og:image</code>, and JSON-LD filters to <code>image_url: width: 1200</code>.</li>
+              <li>Inspect older product &amp; variant media in <strong>Admin → Products</strong>; replace any source upload shorter than <code>500 px</code> on either axis.</li>
+              <li>Install <code>templates/shopify-product-jsonld.liquid</code> and remove duplicate <code>Product</code> schema injected by SEO/review apps to guarantee exact price &amp; availability parity.</li>
+              <li>Verify <code>robots.txt.liquid</code> permits <code>Googlebot-Image</code> and <code>Storebot-Google</code>.</li>
+              <li>Trigger a fresh sync in the <strong>Google &amp; YouTube</strong> channel and verify with <a href="https://cartverdict.shipbastion.com/tools/image-500-check">CartVerdict's 500px Checker</a>.</li>
+            </ol>
+          </div>
+
+          <div class="panel">
+            <h3>WooCommerce Remediation</h3>
+            <ol class="steps-ol">
+              <li>Open <strong>Appearance → Customize → WooCommerce → Product Images</strong> and set main image width to <code>&ge; 800 px</code> (recommended <code>1000–1200 px</code>).</li>
+              <li>Export your product feed CSV (Google for WooCommerce / CTX Feed / Product Feed PRO) and audit <code>image_link</code> locally via <code>check-image-dimensions.mjs</code>.</li>
+              <li>Map your feed's <code>image_link</code> field to the <code>full</code> or <code>woocommerce_single</code> image size — never <code>thumbnail</code> or <code>medium</code>.</li>
+              <li>Run <code>wp media regenerate --yes</code> and flush WordPress + CDN caches so updated headers serve immediately.</li>
+              <li>Verify cached product pages emit matching Schema.org <code>Offer</code> prices and live stock status.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="templates" class="alt">
+      <div class="container">
+        <div class="section-kicker">MIT Drop-In Code &amp; CLI</div>
+        <h2>Copy-paste Shopify JSON-LD &amp; zero-dependency image auditor</h2>
+        <p class="section-lead">
+          Full source files live in <a href="https://github.com/shipbastion/cartverdict-gmc-500px-checklist">shipbastion/cartverdict-gmc-500px-checklist</a> under the MIT license.
+        </p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="cli">check-image-dimensions.mjs (CLI)</button>
+          <button class="tab-btn" type="button" data-tab="liquid">shopify-product-jsonld.liquid</button>
+          <button class="tab-btn" type="button" data-tab="robots">robots.txt (Google Shopping bots)</button>
+        </div>
+
+        <div class="code-shell">
+          <div class="code-bar">
+            <span id="code-filename">Audit your CSV feed or product URLs locally (Node 18+, zero deps)</span>
+            <button class="copy-btn" type="button" id="copy-btn">Copy snippet</button>
+          </div>
+
+          <pre class="code-pane active" data-pane="cli" data-file="Audit your CSV feed or product URLs locally (Node 18+, zero deps)"><code># Clone the MIT repository (zero npm install required)
+git clone https://github.com/shipbastion/cartverdict-gmc-500px-checklist.git
+cd cartverdict-gmc-500px-checklist
+
+# Audit a Google Merchant Center CSV feed (reads `image_link` column)
+node templates/check-image-dimensions.mjs --csv merchant-feed.csv --column image_link
+
+# Or check specific URLs and emit machine-readable JSON (exits 1 on any &lt; 500x500px failure)
+node templates/check-image-dimensions.mjs \
+  https://yourstore.com/cdn/shop/files/hero-product.jpg \
+  https://yourstore.com/cdn/shop/files/variant-blue.webp \
+  --min 500 --json</code></pre>
+
+          <pre class="code-pane" data-pane="liquid" data-file="templates/shopify-product-jsonld.liquid (Shopify snippets/)"><code>{%- comment -%}Save to snippets/cartverdict-product-jsonld.liquid{%- endcomment -%}
+{%- assign cv_variant = product.selected_or_first_available_variant -%}
+{%- assign cv_currency = cart.currency.iso_code | default: shop.currency -%}
+{%- assign cv_country = localization.country.iso_code | default: 'US' -%}
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  "image": [{{ cv_variant.featured_media | default: product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}],
+  "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
+  "offers": {
+    "@type": "Offer",
+    "url": {{ shop.url | append: cv_variant.url | json }},
+    "priceCurrency": {{ cv_currency | json }},
+    "price": "{{ cv_variant.price | money_without_currency | remove: ',' | strip }}",
+    "availability": "https://schema.org/{% if cv_variant.available %}InStock{% else %}OutOfStock{% endif %}",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": {{ cv_country | json }},
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    }
+  }
+}
+&lt;/script&gt;</code></pre>
+
+          <pre class="code-pane" data-pane="robots" data-file="robots.txt — ensure Google Shopping &amp; Image crawlers can verify fixes"><code>User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://yourstore.com/sitemap.xml</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="container">
+        <div class="section-kicker">Free Storefront &amp; Engineering Utilities</div>
+        <h2>Verify your store live with CartVerdict &amp; ShipBastion</h2>
+        <p class="section-lead">
+          All tools below are read-only, require zero store login, and help you catch compliance, security, and email deliverability issues before they cost you revenue.
+        </p>
+
+        <div class="cards-grid">
+          <a class="res-card" href="https://cartverdict.shipbastion.com/tools/image-500-check">
+            <div>
+              <h3>Free 500×500px Image Checker</h3>
+              <p>Paste any product or store URL to inspect main product image headers against the Jan 31, 2027 Google requirement.</p>
+            </div>
+            <span class="res-cta">Check product images →</span>
+          </a>
+
+          <a class="res-card" href="https://cartverdict.shipbastion.com">
+            <div>
+              <h3>CartVerdict 18-Point GMC Audit</h3>
+              <p>Read-only storefront audit quoting exact conflicting policy text, placeholder copy, and JSON-LD mismatches.</p>
+            </div>
+            <span class="res-cta">Run free store pre-audit →</span>
+          </a>
+
+          <a class="res-card" href="https://cartverdict.shipbastion.com/guides/google-merchant-center-500x500-image-rule-2027">
+            <div>
+              <h3>2027 500×500px Rule Deep-Dive</h3>
+              <p>Complete breakdown of Google Merchant Center's upcoming image dimension enforcement and feed fixes.</p>
+            </div>
+            <span class="res-cta">Read 2027 image guide →</span>
+          </a>
+
+          <a class="res-card" href="https://cartverdict.shipbastion.com/guides/fix-google-merchant-center-misrepresentation-shopify">
+            <div>
+              <h3>Fix Shopify GMC Misrepresentation</h3>
+              <p>Step-by-step Shopify remediation guide covering policies, structured data parity, contact details &amp; review prep.</p>
+            </div>
+            <span class="res-cta">Read Shopify GMC guide →</span>
+          </a>
+
+          <a class="res-card" href="https://cartverdict.shipbastion.com/guides">
+            <div>
+              <h3>All CartVerdict GMC Guides</h3>
+              <p>Browse every merchant compliance checklist, feed fix guide, and suspension prevention playbook.</p>
+            </div>
+            <span class="res-cta">Browse GMC guides →</span>
+          </a>
+
+          <a class="res-card" href="https://shipbastion.com">
+            <div>
+              <h3>ShipBastion Launch Security &amp; DMARC</h3>
+              <p>Check your store's HTTPS headers, SPF/DKIM/DMARC order-email deliverability, and AI search readiness in 30 seconds.</p>
+            </div>
+            <span class="res-cta">Audit store security →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong><a href="https://cartverdict.shipbastion.com">CartVerdict</a></strong> by
+        <strong><a href="https://shipbastion.com">ShipBastion</a></strong> · MIT Open Source ·
+        Independent read-only audit software (not affiliated with Google or Shopify).
+      </div>
+      <div class="footer-links">
+        <a href="https://cartverdict.shipbastion.com">CartVerdict</a>
+        <a href="https://cartverdict.shipbastion.com/tools/image-500-check">500px Tool</a>
+        <a href="https://cartverdict.shipbastion.com/guides">GMC Guides</a>
+        <a href="https://shipbastion.com">ShipBastion</a>
+        <a href="https://github.com/shipbastion/cartverdict-gmc-500px-checklist">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'cartverdict_gmc_500px_checklist_v1';
+      var checkboxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+      var progressLabel = document.getElementById('progress-label');
+      var progressFill = document.getElementById('progress-fill');
+      var resetBtn = document.getElementById('reset-btn');
+
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (_) { return {}; }
+      }
+      function saveState(state) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+      function renderProgress() {
+        var total = checkboxes.length;
+        var done = 0;
+        checkboxes.forEach(function (cb) {
+          var label = cb.closest('.check-item');
+          if (cb.checked) done++;
+          if (label) label.classList.toggle('checked', cb.checked);
+        });
+        if (progressLabel) progressLabel.textContent = done + ' / ' + total + ' checks completed';
+        if (progressFill) progressFill.style.width = Math.round((done / total) * 100) + '%';
+      }
+
+      var saved = loadState();
+      checkboxes.forEach(function (cb) {
+        var id = cb.getAttribute('data-id');
+        if (id && saved[id]) cb.checked = true;
+        cb.addEventListener('change', function () {
+          var st = loadState();
+          if (id) st[id] = cb.checked;
+          saveState(st);
+          renderProgress();
+        });
+      });
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          checkboxes.forEach(function (cb) { cb.checked = false; });
+          saveState({});
+          renderProgress();
+        });
+      }
+      renderProgress();
+
+      var tabs = document.querySelectorAll('.tab-btn');
+      var panes = document.querySelectorAll('.code-pane');
+      var fileLabel = document.getElementById('code-filename');
+      var copyBtn = document.getElementById('copy-btn');
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabs.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          panes.forEach(function (p) {
+            var match = p.getAttribute('data-pane') === target;
+            p.classList.toggle('active', match);
+            if (match && fileLabel) fileLabel.textContent = p.getAttribute('data-file') || '';
+          });
+          if (copyBtn) copyBtn.textContent = 'Copy snippet';
+        });
+      });
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var active = document.querySelector('.code-pane.active code');
+          if (!active || !navigator.clipboard) return;
+          navigator.clipboard.writeText(active.textContent || '').then(function () {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = 'Copy snippet'; }, 1800);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

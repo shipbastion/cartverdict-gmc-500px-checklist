@@ -1,0 +1,89 @@
+{%- comment -%}
+  CartVerdict — Google Merchant Center Product + Offer + MerchantReturnPolicy JSON-LD
+  MIT License · https://github.com/shipbastion/cartverdict-gmc-500px-checklist
+  Free 500x500px & 18-Point GMC Pre-Audit: https://cartverdict.shipbastion.com
+
+  Usage:
+    1. Save as snippets/cartverdict-product-jsonld.liquid in your Shopify theme.
+    2. Render inside sections/main-product.liquid (or layout/theme.liquid when template.name == 'product'):
+         {% render 'cartverdict-product-jsonld', product: product %}
+    3. Remove duplicate Product JSON-LD blocks from your theme/apps so Google sees one canonical Offer price.
+    4. Edit the return policy & country settings below to match your live /policies/refund-policy page word-for-word.
+{%- endcomment -%}
+
+{%- liquid
+  assign cv_variant = product.selected_or_first_available_variant
+  assign cv_return_days = 30
+  assign cv_country = localization.country.iso_code | default: shop.address.country_code | default: 'US'
+  assign cv_currency = cart.currency.iso_code | default: shop.currency
+  assign cv_canonical = shop.url | append: cv_variant.url
+  assign cv_primary_image = cv_variant.featured_media | default: product.featured_media
+  assign cv_brand = product.vendor | default: shop.name
+  assign cv_description = product.description | strip_html | strip_newlines | truncate: 5000
+  assign cv_gtin_digits = cv_variant.barcode | strip
+  assign cv_gtin_len = cv_gtin_digits | size
+-%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "@id": {{ shop.url | append: product.url | append: '#product' | json }},
+  "name": {{ product.title | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  "description": {{ cv_description | json }},
+  "image": [
+    {%- if cv_primary_image -%}
+      {{ cv_primary_image | image_url: width: 1200 | prepend: 'https:' | json }}
+      {%- for media in product.media limit: 5 -%}
+        {%- if media.media_type == 'image' and media.id != cv_primary_image.id -%}
+          ,{{ media | image_url: width: 1200 | prepend: 'https:' | json }}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": {{ cv_brand | json }}
+  },
+  {%- if cv_variant.sku != blank -%}
+  "sku": {{ cv_variant.sku | json }},
+  {%- endif -%}
+  {%- if cv_gtin_len == 8 or cv_gtin_len == 12 or cv_gtin_len == 13 or cv_gtin_len == 14 -%}
+  "gtin{{ cv_gtin_len }}": {{ cv_gtin_digits | json }},
+  {%- endif -%}
+  "offers": [
+    {%- for variant in product.variants -%}
+      {%- assign v_price = variant.price | divided_by: 100.0 -%}
+      {
+        "@type": "Offer",
+        "@id": {{ shop.url | append: variant.url | append: '#offer' | json }},
+        "url": {{ shop.url | append: variant.url | json }},
+        "priceCurrency": {{ cv_currency | json }},
+        "price": "{{ variant.price | money_without_currency | remove: ',' | strip }}",
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+        {%- if variant.sku != blank -%}
+        "sku": {{ variant.sku | json }},
+        {%- endif -%}
+        {%- if variant.featured_image -%}
+        "image": {{ variant.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},
+        {%- endif -%}
+        "seller": {
+          "@type": "Organization",
+          "name": {{ shop.name | json }},
+          "url": {{ shop.url | json }}
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": {{ cv_country | json }},
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": {{ cv_return_days }},
+          "returnMethod": "https://schema.org/ReturnByMail",
+          "returnFees": "https://schema.org/FreeReturn"
+        }
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
